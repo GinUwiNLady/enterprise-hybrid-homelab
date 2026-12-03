@@ -1,0 +1,33 @@
+devices:
+  - hostname: HQ-RTR-01
+    host: 10.10.99.11
+    device_type: cisco_ios
+    role: router
+  - hostname: HQ-RTR-02
+    host: 10.10.99.12
+    device_type: cisco_ios
+    role: router
+  - hostname: HQ-DIST-SW01
+    host: 10.10.99.21
+    device_type: cisco_ios
+    role: switch
+  - hostname: HQ-DIST-SW02
+    host: 10.10.99.22
+    device_type: cisco_ios
+    role: switch
+  - hostname: HQ-ACC-SW01
+    host: 10.10.99.31
+    device_type: cisco_ios
+    role: switch
+  - hostname: HQ-ASA-01
+    host: 10.10.99.1
+    device_type: cisco_asa
+    role: firewall
+  - hostname: BR-RTR-01
+    host: 10.20.99.11
+    device_type: cisco_ios
+    role: router
+  - hostname: BR-ASA-01
+    host: 10.20.99.1
+    device_type: cisco_asa
+    role: firewall
