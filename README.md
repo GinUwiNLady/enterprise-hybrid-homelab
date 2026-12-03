@@ -145,4 +145,4 @@ enterprise-hybrid-homelab/
 ## Author
 **Moira (Ware) Washington**  
 *A.A.S. Cybersecurity & IT Management (Network Administration Minor) | CompTIA Network+, Security+, A+ | CCNA Candidate*  
-[LinkedIn](https://linkedin.com) • [Credly](https://credly.com)
+[LinkedIn](https://www.linkedin.com/in/livginuwin) • [Credly](https://www.credly.com/users/moira-washington/badges/credly)
