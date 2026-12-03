@@ -1,0 +1,20 @@
+Site,Rack_ID,RU_Position,Source_Device,Source_Interface,Port_Role,VLANs_Allowed,IP_Subnet,Cable_Type,Patch_Panel_Port,Destination_Device,Destination_Interface,Notes
+HQ,MDF-R01,U42,HQ-ASA-01,GigabitEthernet1/1,WAN_Primary_ISP1,N/A,203.0.113.2/30,Single-Mode Fiber (LC-LC),PP-WAN-01,ISP1-NID-01,Port 1,Primary Fiber Circuit (IP SLA Track 10)
+HQ,MDF-R01,U42,HQ-ASA-01,GigabitEthernet1/2,WAN_Secondary_ISP2,N/A,198.51.100.2/30,Cat6A Shielded (Blue),PP-WAN-02,ISP2-LTE-MODEM,LAN1,Secondary Failover Circuit (Floating Static)
+HQ,MDF-R01,U42,HQ-ASA-01,GigabitEthernet1/3,Inside_Core_Link1,N/A,172.16.0.1/30,Cat6A (Yellow),PP-CORE-01,HQ-RTR-01,GigabitEthernet0/0,OSPF Area 0 Transit to Active HSRP Router
+HQ,MDF-R01,U42,HQ-ASA-01,GigabitEthernet1/4,Inside_Core_Link2,N/A,172.16.0.5/30,Cat6A (Yellow),PP-CORE-02,HQ-RTR-02,GigabitEthernet0/0,OSPF Area 0 Transit to Standby HSRP Router
+HQ,MDF-R01,U40,HQ-RTR-01,GigabitEthernet0/1,Dist_Uplink_1,10;20;30;99,172.16.0.9/30,Single-Mode Fiber (LC-LC),PP-CORE-03,HQ-DIST-SW01,TenGigabitEthernet1/1/1,OSPF & HSRP v2 Group 10 Active Path
+HQ,MDF-R01,U40,HQ-RTR-01,GigabitEthernet0/2,Dist_Uplink_2,10;20;30;99,172.16.0.13/30,Single-Mode Fiber (LC-LC),PP-CORE-04,HQ-DIST-SW02,TenGigabitEthernet1/1/1,Redundant Core-to-Distribution Link
+HQ,MDF-R01,U38,HQ-RTR-02,GigabitEthernet0/1,Dist_Uplink_1,10;20;30;99,172.16.0.17/30,Single-Mode Fiber (LC-LC),PP-CORE-05,HQ-DIST-SW01,TenGigabitEthernet1/1/2,Redundant Core-to-Distribution Link
+HQ,MDF-R01,U38,HQ-RTR-02,GigabitEthernet0/2,Dist_Uplink_2,10;20;30;99,172.16.0.21/30,Single-Mode Fiber (LC-LC),PP-CORE-06,HQ-DIST-SW02,TenGigabitEthernet1/1/2,OSPF & HSRP v2 Group 10 Standby Path
+HQ,MDF-R01,U36,HQ-DIST-SW01,TenGigabitEthernet1/1/3,EtherChannel_Po1_M1,10;20;30;99,N/A,OM4 Multi-Mode Fiber,Direct-DAC,HQ-DIST-SW02,TenGigabitEthernet1/1/3,LACP Port-Channel 1 Member 1 (Root Bridge V10/20)
+HQ,MDF-R01,U36,HQ-DIST-SW01,TenGigabitEthernet1/1/4,EtherChannel_Po1_M2,10;20;30;99,N/A,OM4 Multi-Mode Fiber,Direct-DAC,HQ-DIST-SW02,TenGigabitEthernet1/1/4,LACP Port-Channel 1 Member 2 (Root Bridge V10/20)
+HQ,MDF-R01,U36,HQ-DIST-SW01,GigabitEthernet1/0/1,Access_Trunk_1,10;20;99,N/A,Cat6A (Green),PP-IDF1-01,HQ-ACC-SW01,GigabitEthernet1/0/49,802.1Q Trunk to IDF-1 Access Switch
+HQ,MDF-R01,U34,HQ-DIST-SW02,GigabitEthernet1/0/1,Access_Trunk_2,10;20;99,N/A,Cat6A (Green),PP-IDF1-02,HQ-ACC-SW01,GigabitEthernet1/0/50,Redundant 802.1Q Trunk (Rapid PVST+ Blocked)
+HQ,MDF-R01,U36,HQ-DIST-SW01,GigabitEthernet1/0/10,Server_Host_01,30,10.10.30.10/26,Cat6A (White),PP-SRV-01,HQ-MGMT-JUMP01,eno1,Netmiko Automation / Syslog / NTP / SNMP Server
+HQ,IDF-R01,U12,HQ-ACC-SW01,GigabitEthernet1/0/1-24,Access_User_Voice,10 (Data) / 20 (Voice),10.10.10.0/24; 10.10.20.0/24,Cat6 (Gray),PP-A-01 to PP-A-24,Wall Jacks W01-W24,NIC,Port Security (Max 2 MAC) + DHCP Snooping + DAI
+HQ,IDF-R01,U12,HQ-ACC-SW01,GigabitEthernet1/0/25-48,Shutdown_Blackhole,999 (Blackhole),N/A,Unpatched,N/A,N/A,N/A,Administratively Shut Down per Security Baseline
+Branch,BR-R01,U10,BR-ASA-01,GigabitEthernet1/1,WAN_Primary_ISP,N/A,192.0.2.2/30,Cat6A Shielded (Blue),PP-BR-WAN1,BR-ISP-ONT,Port 1,Site-to-Site IKEv2/AES-256 IPsec Tunnel to HQ-ASA-01
+Branch,BR-R01,U10,BR-ASA-01,GigabitEthernet1/2,Inside_Router_Link,N/A,172.16.1.1/30,Cat6A (Yellow),PP-BR-01,BR-RTR-01,GigabitEthernet0/0,Inside Transit to Branch Router
+Branch,BR-R01,U08,BR-RTR-01,GigabitEthernet0/1,ROAS_Trunk,40;50;99,10.20.40.1/24 (Subifs),Cat6A (Green),PP-BR-02,BR-ACC-SW01,GigabitEthernet0/24,Router-on-a-Stick Subinterfaces + IP Helper to HQ
+Branch,BR-R01,U06,BR-ACC-SW01,GigabitEthernet0/1-12,Branch_User_Voice,40 (Data) / 50 (Voice),10.20.40.0/24; 10.20.50.0/25,Cat6 (Gray),PP-BR-A01 to A12,Branch Workstations,NIC,Port Security + BPDU Guard Enabled
